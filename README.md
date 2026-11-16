@@ -39,7 +39,7 @@ flowchart LR
 `WF-01_Main_Chat_Pipeline` has 16 nodes. Supporting workflows: a daily session cleanup (`WF-02`) and test workflows (`WF-00`, `WF-00b`, `WF-00c`, `WF-03`).
 
 
- Project Demo
+ ## 4. Project Demo
 
 Watch the full project walkthrough to see ConvoFlow Concierge in action, including its AI-powered conversation flow, lead qualification process, knowledge-base integration, and automated human handoff.
 
@@ -49,7 +49,7 @@ The video demonstrates the working portfolio instance and its key features.
 
 
 
-## 4. Features (all implemented in WF-01; see section 8 for what was tested)
+## 5. Features (all implemented in WF-01; see section 8 for what was tested)
 
 | Area | What it does |
 |---|---|
@@ -66,14 +66,14 @@ The video demonstrates the working portfolio instance and its key features.
 | Language | Replies are in English; for non-Latin input the bot can state that support is English only |
 | Retention | Sessions expire 30 days after the last message; a daily workflow deletes them with their messages and leads |
 
-## 5. Technology stack
+## 6. Technology stack
 
 - **n8n Cloud**: workflows, webhook, scheduling
 - **Groq** (free tier): `openai/gpt-oss-20b` (Analyzer), `openai/gpt-oss-120b` (Responder)
 - **Supabase PostgreSQL**: sessions, messages, leads, knowledge base, prompt versions, logs, test cases and runs. Row Level Security is on for every table and the public roles have no access; n8n uses server-side credentials
 - **Plain HTML/JavaScript** chat page (`chat.html`)
 
-## 6. Prompt engineering
+## 7. Prompt engineering
 
 Two system prompts are stored in the database (`prompt_versions`) and loaded at run time, so a prompt can be changed without editing the workflow.
 
@@ -82,11 +82,11 @@ Two system prompts are stored in the database (`prompt_versions`) and loaded at 
 
 Every prompt version, what changed and why, and the actual test results are in `docs/03_prompt_changelog.md`. Several fixes came from failed tests, including regressions caused by earlier fixes.
 
-## 7. Conversation flow
+## 8. Conversation flow
 
 Intents, stages, transition rules, the fallback ladder for unclear messages and the response modes are described in `docs/02_conversation_flow.md`.
 
-## 8. Testing (actual results)
+## 9. Testing (actual results)
 
 | Suite | What it covers | Latest result |
 |---|---|---|
@@ -102,7 +102,7 @@ How to read these numbers:
 - Several test cases were used to tune prompts, search keywords or code, so they are not held-out tests.
 - The Groq free tier (8K tokens per minute, 200K per day per model) caused rate-limit failures in one test run; the test runner now waits 35 seconds between turns.
 
-## 9. Known limitations
+## 10. Known limitations
 
 - Changing the service type does not update an old project description (confirmed in testing).
 - A new description replaces the old one; details are not combined.
@@ -114,35 +114,8 @@ How to read these numbers:
 - Free-tier limits make large test runs slow and limit real traffic.
 - The demo instance runs on an **n8n Cloud trial** (14 days, 1,000 executions). According to the n8n documentation the trial expires automatically and the data is deleted afterwards, with a limited period to download the workflows. The hosted demo and webhook are therefore temporary. The SQL files, prompt files, workflow exports and the changelog are what makes the project reproducible.
 
-## 10. Setup
 
-**You need:** an n8n Cloud account, a Supabase project, a Groq API key.
-
-1. **Database.** In the Supabase SQL Editor run the `.sql` files in the `sql/` folder in numeric order: `001_schema.sql`, `002_seed_knowledge_base.sql`, then `003` to `019` (prompt versions, test cases, keyword update). Run the `.sql` files only, never the `.txt` prompt backups. After `019` the active prompts are Analyzer v1.7 and Responder v1.6. Re-running `002` empties the knowledge base.
-2. **Credentials in n8n.** Create a Postgres credential for the Supabase connection and a Groq credential. No keys are stored in the workflow files.
-3. **Import workflows.** Import the files in `workflows/` (`WF-00` to `WF-03`), then open each Postgres and Groq node and select your credentials. Run `WF-00_Connection_Test` first; it checks both connections.
-4. **Publish `WF-01_Main_Chat_Pipeline`** and copy its production webhook URL into the `WEBHOOK_URL` constant in `chat.html`. (`chat.html` in this repository contains a placeholder URL on purpose; never commit a real webhook URL.)
-5. **Cleanup.** Publish `WF-02_Session_Cleanup` for the daily deletion of expired sessions (published on the demo instance; the first automatic 03:00 run has not been observed yet, the manual run was tested).
-6. **Run the tests** with `WF-00b`, `WF-00c` and `WF-03`; each has a `RUN_ONLY` setting to choose cases and is paced for the free-tier limits.
-
-## 11. Repository files
-
-| File | Purpose |
-|---|---|
-| `sql/001_schema.sql` to `sql/019_*.sql` | Schema, knowledge base, prompt versions, test cases |
-| `prompts/analyzer_v1_*.txt`, `prompts/responder_v1_*.txt` | Prompt text backups (never paste into the SQL Editor) |
-| `workflows/WF-*.json` | n8n workflows (credentials removed; select your own after import) |
-| `assets/` | Diagram and evidence images |
-| `chat.html` | Single-file chat page (placeholder webhook URL) |
-| `docs/02_conversation_flow.md` | Conversation design |
-| `docs/03_prompt_changelog.md` | Prompt history and actual test results |
-| `docs/04_workflow_explanation.md` | Node-by-node workflow explanation and decision rules |
-| `docs/05_prompt_engineering.md` | Prompt design, techniques, version history, lessons |
-| `docs/06_database_schema.md` | Tables, relationships, security, retention |
-| `docs/07_testing_results.md` | Test suites, scenarios, results, defects, what was not tested |
-| `docs/08_portfolio_description.md` | Title, short description, LinkedIn text |
-
-## 12. Possible future improvements (not implemented)
+## 11. Possible future improvements (not implemented)
 
 - Semantic or hybrid search for the knowledge base instead of keywords only
 - Authentication or rate limiting on the webhook
