@@ -38,6 +38,17 @@ flowchart LR
 
 `WF-01_Main_Chat_Pipeline` has 16 nodes. Supporting workflows: a daily session cleanup (`WF-02`) and test workflows (`WF-00`, `WF-00b`, `WF-00c`, `WF-03`).
 
+
+ Project Demo
+
+Watch the full project walkthrough to see ConvoFlow Concierge in action, including its AI-powered conversation flow, lead qualification process, knowledge-base integration, and automated human handoff.
+
+YouTube Demo: Watch the Full Project Demo
+
+The video demonstrates the working portfolio instance and its key features. 
+
+
+
 ## 4. Features (all implemented in WF-01; see section 8 for what was tested)
 
 | Area | What it does |
