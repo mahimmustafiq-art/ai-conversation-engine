@@ -43,7 +43,7 @@ flowchart LR
 
 Watch the full project walkthrough to see ConvoFlow Concierge in action, including its AI-powered conversation flow, lead qualification process, knowledge-base integration, and automated human handoff.
 
-YouTube Demo: Watch the Full Project Demo
+YouTube Demo: https://youtu.be/8Bf3oN5zOLo?si=hYe6TG41M9bRsmoK
 
 The video demonstrates the working portfolio instance and its key features. 
 
