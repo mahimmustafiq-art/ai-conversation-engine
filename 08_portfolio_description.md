@@ -44,11 +44,11 @@ Stack: n8n, Groq (gpt-oss models), Supabase PostgreSQL. Everything is documented
 
 | Skill | Evidence in the project |
 |---|---|
-| System prompt engineering | Two structured prompts, eight Analyzer and seven Responder versions, each with a recorded reason (`03_prompt_changelog.md`) |
+| System prompt engineering | Two structured prompt roles (Analyzer and Responder), with historical version information summarized in the project notes; prompt source files and the original changelog are not included here |
 | Conversation flow design | Stages, transition rules and fallback ladder (`02_conversation_flow.md`) |
-| Workflow engineering | 16-node n8n pipeline plus cleanup and test workflows (`docs/04_workflow_explanation.md`) |
-| Data design and security | Eight tables, Row Level Security, retention (`docs/06_database_schema.md`) |
-| Testing and honesty about results | Three test suites, recorded defects, listed limitations (`docs/07_testing_results.md`) |
+| Workflow engineering | 16-node n8n pipeline plus cleanup and test workflows (`04_workflow_explanation.md`) |
+| Data design and security | Documented database architecture, access-control and retention design; SQL and schema exports are not included for independent verification |
+| Testing and honesty about results | Three test suites, recorded defects, listed limitations (`07_testing_results.md`) |
 
 ## Business value (what it is designed for, not measured)
 
@@ -60,10 +60,10 @@ n8n Cloud, Groq (`openai/gpt-oss-20b` for analysis, `openai/gpt-oss-120b` for re
 
 ## Honest status and limitations
 
-- Demo on a time-limited n8n Cloud trial; the hosted demo is temporary, the exported files and documentation are permanent.
+- The original demo used a time-limited n8n Cloud trial. Current hosting availability has not been verified; this repository does not include workflow exports or SQL implementation files.
 - All test results are single runs reviewed by one reviewer; several cases were used for tuning and are not held-out.
 - The knowledge-base search is keyword based; the webhook has no authentication.
-- Full list: `README.md`, section 9.
+- Full list: `README.md`, section 10.
 
 ## Suggested Loom title (the script is written after documentation and screenshots are final)
 
