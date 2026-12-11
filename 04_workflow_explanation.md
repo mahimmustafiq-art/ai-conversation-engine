@@ -1,7 +1,7 @@
 # Workflow Explanation
 
 > Self-initiated portfolio project. "Nimbus Web Studio" is a fictional business.
-> This document describes the exported n8n workflows. What was tested, and what was not, is in `07_testing_results.md`.
+> This document describes the original n8n workflow architecture and behavior based on the project records. The workflow JSON exports are not included in this repository, so the workflows cannot be independently inspected or imported from these files. Historical test evidence is in `07_testing_results.md`.
 
 ## 1. Workflows in the project
 
@@ -119,7 +119,7 @@ Fallbacks are logged in `error_logs` (`reply fallback used`) and the response ca
 |---|---|
 | n8n credential "Postgres" | Used by every Postgres node (Supabase connection) |
 | n8n credential "Groq" | Used by `Call Groq Analyzer`, `Call Groq Responder` and the smoke tests |
-| `chat.html` | `WEBHOOK_URL` constant with the production webhook URL |
+| `chat.html` | `WEBHOOK_URL` contains a placeholder; configure it privately with a valid webhook URL before testing |
 | `WF-03` | `RUN_ONLY` list in `Build Run Plan`; spacing between turns in `Call Chat Webhook` (35 seconds) |
 
 No API key is stored in a workflow file. The webhook itself has no authentication.

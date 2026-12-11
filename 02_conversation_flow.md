@@ -1,6 +1,6 @@
 # ConvoFlow Concierge: Conversation Flow & Intent Design
 
-> **Status:** this document describes the design that `WF-01_Main_Chat_Pipeline` implements (checked against the exported workflow code). Test results are **not** recorded here; see `03_prompt_changelog.md` for what was actually run and what failed.
+> **Status:** this document records the conversation-flow design and implementation behavior from the original project. The workflow exports are not included in this repository, so the implementation cannot be independently checked from the current files. Historical test evidence is summarized in `07_testing_results.md`; the original prompt changelog is not included.
 > **Revision 1.3:** added the `ASK_CORRECTION` and `RETRY_LATER` response modes, the analyzer-failure rule, English-only `standalone_message`, the capability-question rule, the generic-description guard and the knowledge entry rules found during testing.
 > **Revision 1.2:** added Section 11 (Responder input contract).
 > **Revision 1.1:** added the `confirmation` field to the Analyzer contract, so code can detect yes/no answers in the `CONFIRMING` stage.
@@ -216,6 +216,6 @@ The n8n Code node builds a `<directive>` block for the Responder after applying 
 
 For `ESCALATE`, `NO_ANSWER` and `CLARIFY` at level 3, code must also attach the knowledge base entry "How can I contact the team directly?" so the Responder can quote the contact route from the knowledge base instead of from its own memory. For `LEAD_SAVED`, code attaches the entry about working hours and reply time.
 
-Also implemented: `ANSWER_FAQ` keeps the contact entry. If the user message contains non-Latin letters, code attaches the entry "What languages do you support?" so the Responder can say support is English only. The knowledge base search treats `kb_category` as a ranking boost, not a filter, and passes at most two relevant entries to the Responder. Known weakness: generic words can outrank the distinctive word of a question (see `03_prompt_changelog.md`).
+Also implemented: `ANSWER_FAQ` keeps the contact entry. If the user message contains non-Latin letters, code attaches the entry "What languages do you support?" so the Responder can say support is English only. The knowledge base search treats `kb_category` as a ranking boost, not a filter, and passes at most two relevant entries to the Responder. Known weakness: generic words can outrank the distinctive word of a question (see `07_testing_results.md`; the prompt changelog is not included).
 
 The directive shows `service_type` with a friendly label (for example "online store"), mapped by code.

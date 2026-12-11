@@ -18,7 +18,7 @@ ConvoFlow Concierge answers questions from a knowledge base, collects project de
 
 ## 3. Architecture
 
-![Architecture](assets/02_architecture.png)
+![Architecture](02_architecture.png)
 
 ```mermaid
 flowchart LR
@@ -45,7 +45,7 @@ Watch the full project walkthrough to see ConvoFlow Concierge in action, includi
 
 YouTube Demo: https://youtu.be/8Bf3oN5zOLo?si=hYe6TG41M9bRsmoK
 
-The video demonstrates the working portfolio instance and its key features. 
+The video is historical evidence of the portfolio demo. The current hosted instance and webhook availability have not been verified.
 
 
 
@@ -70,30 +70,30 @@ The video demonstrates the working portfolio instance and its key features.
 
 - **n8n Cloud**: workflows, webhook, scheduling
 - **Groq** (free tier): `openai/gpt-oss-20b` (Analyzer), `openai/gpt-oss-120b` (Responder)
-- **Supabase PostgreSQL**: sessions, messages, leads, knowledge base, prompt versions, logs, test cases and runs. Row Level Security is on for every table and the public roles have no access; n8n uses server-side credentials
+- **Supabase PostgreSQL**: designed to store sessions, messages, leads, knowledge base, prompt versions, logs, test cases and runs. The original project records describe Row Level Security and server-side credentials, but the schema and SQL implementation are not included here, so these settings cannot be independently verified from this repository.
 - **Plain HTML/JavaScript** chat page (`chat.html`)
 
 ## 7. Prompt engineering
 
-Two system prompts are stored in the database (`prompt_versions`) and loaded at run time, so a prompt can be changed without editing the workflow.
+The original design stored two system prompts in the database (`prompt_versions`) and loaded them at run time. The database implementation is not included in this repository, so this behavior cannot be independently verified from the available files.
 
 - **Analyzer** (current v1.7): intent definitions with a priority order, output schema, rules for slots and corrections, examples, and a rule that user text is data, not instructions.
 - **Responder** (current v1.6): one instruction block per response mode, grounding rules (only facts from the supplied knowledge entries), style rules, and examples.
 
-Every prompt version, what changed and why, and the actual test results are in `docs/03_prompt_changelog.md`. Several fixes came from failed tests, including regressions caused by earlier fixes.
+The original project used versioned Analyzer and Responder prompts stored in Supabase. The prompt source files and prompt changelog are not included in this repository, so their full history cannot be independently reviewed here. Historical test results and known defects are summarized in `07_testing_results.md`.
 
 ## 8. Conversation flow
 
-Intents, stages, transition rules, the fallback ladder for unclear messages and the response modes are described in `docs/02_conversation_flow.md`.
+Intents, stages, transition rules, the fallback ladder for unclear messages and the response modes are described in `02_conversation_flow.md`.
 
-## 9. Testing (actual results)
+## 9. Historical testing results
 
 | Suite | What it covers | Latest result |
 |---|---|---|
 | Analyzer smoke test (`WF-00b`) | 18 cases: intent, slots, corrections, injection, language | 18 of 18 passed (v1.7) |
 | Responder smoke test (`WF-00c`) | 19 cases: modes, grounding, tone rules | 19 of 19 passed (v1.6) |
-| End-to-end suite (`WF-03`, 22 cases) | Full pipeline on the webhook | 22 of 22 passed the automated checks in the final runs; manual review of replies passed 21, and the one failure (HELD-18 wording) passed after a prompt fix and re-run |
-| Other checks | Failed lead save, analyzer API failure, session cleanup including leads | Each checked once, see the changelog |
+| End-to-end suite (`WF-03`, 22 cases) | Full pipeline on the webhook | Historical final record: 22 of 22 passed automated checks and 22 of 22 passed manual review after the HELD-18 wording fix and re-run |
+| Other checks | Failed lead save, analyzer API failure, session cleanup including leads | Each checked once; see 07_testing_results.md |
 
 How to read these numbers:
 
@@ -112,7 +112,7 @@ How to read these numbers:
 - Session isolation was checked for stored state only. Sessions are identified by an unguessable UUID and the API has no history endpoint.
 - The webhook has no authentication. Do not publish `chat.html` or the webhook URL.
 - Free-tier limits make large test runs slow and limit real traffic.
-- The demo instance runs on an **n8n Cloud trial** (14 days, 1,000 executions). According to the n8n documentation the trial expires automatically and the data is deleted afterwards, with a limited period to download the workflows. The hosted demo and webhook are therefore temporary. The SQL files, prompt files, workflow exports and the changelog are what makes the project reproducible.
+- The original demo used an n8n Cloud trial. Its current availability has not been verified. This repository does not include the n8n workflow exports, SQL implementation, prompt source files, database schema export or prompt changelog. As a result, the repository documents the project but is not sufficient by itself to recreate the complete running system.
 
 
 ## 11. Possible future improvements (not implemented)

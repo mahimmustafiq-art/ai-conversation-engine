@@ -1,7 +1,7 @@
 # Testing Scenarios and Results
 
 > Self-initiated portfolio project. "Nimbus Web Studio" is a fictional business.
-> Only results that were actually run and pasted are recorded here. Version-by-version detail is in `03_prompt_changelog.md`.
+> These are historical results recorded from the original project runs; they have not been rerun as part of this repository upgrade. The original prompt changelog is not included in this repository.
 
 ## 1. How to read these results
 
